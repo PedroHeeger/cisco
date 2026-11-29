@@ -48,6 +48,10 @@ A seguir, são listados os cursos Self-Paced organizados por assunto:
 <details><summary>Network</summary>
     <ul>
         <li>sfp_003: <a href="./sfp_003/">Introdução à IoT e à Transformação Digital   <img src="./sfp_003/0-aux/logo_course.png" alt="sfp_003" width="auto" height="25"></a></li>
+        <li>sfp_007: <a href="./sfp_007/">Networking Basics   <img src="./sfp_007/0-aux/logo_course.png" alt="sfp_007" width="auto" height="25"></a></li>
+        <li>sfp_008: <a href="./sfp_008/">Networking Devices and Initial Configuration   <img src="./sfp_008/0-aux/logo_course.png" alt="sfp_008" width="auto" height="25"></a></li>
+        <li>sfp_009: <a href="./sfp_009/">Network Addressing and Basic Troubleshooting   <img src="./sfp_009/0-aux/logo_course.png" alt="sfp_009" width="auto" height="25"></a></li>
+        <li>sfp_010: <a href="./sfp_010/">Network Support and Security   <img src="./sfp_010/0-aux/logo_course.png" alt="sfp_010" width="auto" height="25"></a></li>
     </ul>
 </details>
 <details><summary>Professional Skills</summary>
