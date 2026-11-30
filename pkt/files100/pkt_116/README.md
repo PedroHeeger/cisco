@@ -39,7 +39,7 @@
   1.2 <a href="#item01.02">Etapa 2: Defina as configurações básicas de cada switch.</a><br>
   1.3 <a href="#item01.03">Etapa 3: Configure os PCs hosts.</a><br>
 2. <a href="#item02">Parte 2: Criar VLANs e atribuir portas de switch</a><br>
-  2.1 <a href="#item02.01">Etapa 1: Determine quais módulos proveem a conectividade necessária.</a><br>
+  2.1 <a href="#item02.01">Etapa 1: Crie VLANs nos switches.</a><br>
   2.2 <a href="#item02.02">Etapa 2: Adicione os módulos corretos e ligue os dispositivos.</a><br>
 3. <a href="#item03">Parte 3: Configurar troncos 802.1Q entre os comutadores</a><br>
 4. <a href="#item04">Parte 4: Implementar e verificar um EtherChannel entre os switches</a><br>
@@ -116,7 +116,9 @@ A imagem 02 exibe a conclusão da Parte 1.
 
 <a name="item02"><h4>2. Parte 2: Criar VLANs e atribuir portas de switch</h4></a>[Back to summary](#item00)
 
-<a name="item02.01"><h4>2.1 Etapa 1: Determine quais módulos proveem a conectividade necessária.</h4></a>[Back to summary](#item00)
+Na Parte 2, você criará VLANs conforme especificado na tabela acima em ambos os switches. Em seguida, você atribuirá as VLANs à interface apropriada e verificará suas configurações. Conclua as seguintes tarefas em cada comutador. 
+
+<a name="item02.01"><h4>2.1 Etapa 1: Crie VLANs nos switches.</h4></a>[Back to summary](#item00)
 
 
 
