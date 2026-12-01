@@ -40,7 +40,7 @@
   1.3 <a href="#item01.03">Etapa 3: Configure os PCs hosts.</a><br>
 2. <a href="#item02">Parte 2: Criar VLANs e atribuir portas de switch</a><br>
   2.1 <a href="#item02.01">Etapa 1: Crie VLANs nos switches.</a><br>
-  2.2 <a href="#item02.02">Etapa 2: Adicione os módulos corretos e ligue os dispositivos.</a><br>
+  2.2 <a href="#item02.02">Etapa 2: Atribua VLANs às interfaces corretas do switch.</a><br>
 3. <a href="#item03">Parte 3: Configurar troncos 802.1Q entre os comutadores</a><br>
 4. <a href="#item04">Parte 4: Implementar e verificar um EtherChannel entre os switches</a><br>
 
@@ -120,11 +120,19 @@ Na Parte 2, você criará VLANs conforme especificado na tabela acima em ambos o
 
 <a name="item02.01"><h4>2.1 Etapa 1: Crie VLANs nos switches.</h4></a>[Back to summary](#item00)
 
+- a. Em ambos os switches, crie e nomeie as VLANs necessárias na Tabela de VLAN acima. 
+  - 
+- b. Configure e ative a interface de gerenciamento em cada switch usando as informações de endereço IP  na Tabela de Endereçamento.  
+  - 
+- c. Atribua todas as portas não utilizadas no switch à VLAN Parking_Lot, configure-as para o modo de acesso estático e desative-as administrativamente.
+  - 
 
+<a name="item02.02"><h4>2.2 Etapa 2: Atribua VLANs às interfaces corretas do switch.</h4></a>[Back to summary](#item00)
 
-<a name="item02.02"><h4>2.2 Etapa 2: Adicione os módulos corretos e ligue os dispositivos.</h4></a>[Back to summary](#item00)
-
-
+- a. Atribua portas usadas à VLAN apropriada (especificada na tabela VLAN acima) e configure-as para o modo de acesso estático. 
+  - 
+- b. Emita o comando show vlan brief e verifique se as VLANs estão atribuídas às portas corretas. 
+  - `show vlan brief`.
 
 A imagem 03 exibe a conclusão da Parte 2.
 
@@ -134,6 +142,17 @@ A imagem 03 exibe a conclusão da Parte 2.
 </figure></div><br>
 
 <a name="item03"><h4>3. Parte 3: Configurar troncos 802.1Q entre os comutadores</h4></a>[Back to summary](#item00)
+
+Na Parte 3, você configurará manualmente as interfaces F0/1 e F0/2 como troncos 802.1Q.
+
+- a. Mude o modo de porta de comutação na interface para forçar o entroncamento. Use o comando interface range para reduzir o número de comandos necessários. Certifique-se de fazer isso em ambos os switches.
+  - 
+- b. Como parte da configuração do tronco, defina a VLAN nativa como 1000 em ambos os switches. Você pode ver mensagens de erro temporariamente enquanto as duas interfaces estão configuradas para VLANs nativas diferentes. 
+  - 
+- c. Como outra parte da configuração do tronco, especifique que as VLANs 10, 20 e 1000 têm permissão para atravessar o tronco. 
+  - 
+- d. Execute o comando show interfaces trunk para verificar as portas de entroncamento, a VLAN nativa e as VLANs permitidas no tronco. Por que a entrada “Vlans no estado de encaminhamento de árvore de abrangência e não podada” é diferente para F0/1 e F0/2?
+  - 
 
 
 
@@ -146,7 +165,14 @@ A imagem 04 exibe a conclusão da Parte 3.
 
 <a name="item04"><h4>4. Parte 4: Implementar e verificar um EtherChannel entre os switches</h4></a>[Back to summary](#item00)
 
-
+- a. Crie um EtherChannel baseado em LACP usando F0/1 e F0/2 usando o número de grupo 1, com ambos os switches negociando ativamente o protocolo EtherChannel. Use o comando interface range para reduzir o número de comandos necessários. 
+  -  
+- b. Depois que o EtherChannel é configurado, uma interface virtual Port-Channel é criada automaticamente. Agora interface Port-Channel 1 representa a interface lógica das portas físicas empacotadas F0/1 e F0/2. Além disso, o Port-Channel herdará a configuração da primeira porta física adicionada ao EtherChannel.
+  - 
+- c. Execute o comando show interfaces trunk para verificar se o entroncamento ainda está em vigor. O que representa a porta 'Po1'? 
+  -  
+- d. Use o comando show etherchannel summary para verificar a configuração do EtherChannel.
+  - 
 
 
 A imagem 05 exibe a conclusão da Parte 4.
