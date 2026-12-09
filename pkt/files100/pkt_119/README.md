@@ -62,25 +62,62 @@ O objetivo desta atividade foi implementar uma pequena rede do zero, realizando 
 
 <a name="item01"><h4>1. Parte 1: criar a rede e implementar as configurações básicas do dispositivo</h4></a>[Back to summary](#item00)
 
-
+Na Parte 1, você configurará a topologia de rede e as configurações básicas nos hosts e switches do PC.
 
 <a name="item01.01"><h4>1.1 Etapa 1: Instale os cabos da rede conforme mostrado na topologia.</h4></a>[Back to summary](#item00)
 
-
+- a. Conecte os dispositivos como mostrado no diagrama da topologia e cabei-os se necessário.
 
 <a name="item01.02"><h4>1.2 Etapa 2: Defina as configurações básicas de cada switch. (Opcional)</h4></a>[Back to summary](#item00)
 
-
-
+- a. Atribua um nome de dispositivo ao comutador.
+  - `enable` -> `configure terminal` -> `hostname S1`.
+- b. Desative a pesquisa do DNS para evitar que o roteador tente converter comandos inseridos incorretamente como se fossem nomes de host.
+  - `no ip domain-lookup`.
+- c. Atribua class como a senha criptografada do EXEC privilegiado.
+  - `enable secret class`.
+- d. Atribua cisco como a senha de console e habilite o login.
+  - `line console 0` -> `password cisco` -> `login` -> `exit`.
+- e. Atribua cisco como a senha VTY e ative o login.
+  - `line vty 0 4` -> `password cisco` -> `login` -> `exit`.
+- f. Criptografe as senhas em texto simples.
+  - `service password-encryption`.
+- g. Crie um banner para avisar às pessoas que o acesso não autorizado é proibido.
+  - `banner motd #Unauthorized access is prohibited!#` -> `exit`.
+- h. Desative todas as portas não utilizadas
+  - `interface range f0/1-24,g0/1-2` -> `shutdown` -> `exit`.
+- i. Salve a configuração atual no arquivo de configuração inicial.
+  - `copy running-config startup-config`.
 
 <a name="item01.03"><h4>1.3 Etapa 3: Defina as configurações básicas de cada Roteador.</h4></a>[Back to summary](#item00)
 
-
-
-
-
+- a. Atribua um nome de dispositivo ao roteador.
+  - `enable` -> `configure terminal` -> `hostname R1`.
+- b. Desative a pesquisa do DNS para evitar que o roteador tente converter comandos inseridos incorretamente como se fossem nomes de host.
+  - `no ip domain-lookup`.
+- c. Atribua class como a senha criptografada do EXEC privilegiado.
+  - `enable secret class`.
+- d. Atribua cisco como a senha de console e habilite o login.
+  - `line console 0` -> `password cisco` -> `login` -> `exit`.
+- e. Atribua cisco como a senha VTY e ative o login.
+  - `line vty 0 4` -> `password cisco` -> `login` -> `exit`.
+- f. Criptografe as senhas em texto simples.
+  - `service password-encryption`.
+- g. Crie um banner para avisar às pessoas que o acesso não autorizado é proibido.
+  - `banner motd #Unauthorized access is prohibited!#` -> `exit`.
+- h. Ativar o roteamento IPv6.
+  - `ipv6 unicast-routing`.
+- i. Salve a configuração atual no arquivo de configuração inicial.
+  - `copy running-config startup-config`.
 
 <a name="item01.04"><h4>1.4 Etapa 4: Configurar interfaces e roteamento para ambos os roteadores.</h4></a>[Back to summary](#item00)
+
+- a. Configure as interfaces G0/0/0 e G0/0/1 em R1 e R2 com os endereços IPv6 especificados na tabela acima.
+  - `interface g0/0/0` -> `ipv6 address `.
+  - `interface g0/0/1` -> `ipv6 address `.
+- b. Configure uma rota padrão em cada roteador apontado para o endereço IP de G0/0/0 no outro roteador.
+- c. Verifique se o roteamento está funcionando fazendo ping ping ao endereço G0/0/1 do R2 a partir de R1.
+- d. Salve a configuração atual no arquivo de configuração inicial. 
 
 
 A imagem 01 apresenta os dispositivos intermediários com suas configurações básicas realizadas, além dos hosts com o respectivo endereçamento IP configurado.
@@ -92,7 +129,11 @@ A imagem 01 apresenta os dispositivos intermediários com suas configurações b
 
 <a name="item02"><h4>2. Parte 2: Verificar a atribuição de endereço SLAAC a partir de R1</h4></a>[Back to summary](#item00)
 
+Na Parte 2, você verificará se o Host PC-A recebe um endereço IPv6 usando o método SLAAC. 
 
+- a. Ligue o PC-A e verifique se a NIC está configurada para a configuração automática do IPv6. Depois de alguns momentos, os resultados do comando ipconfig devem mostrar que o PC-A atribuiu a si mesmo um endereço da rede 2001:db 8:1::/64.
+  - `ipconfig`.
+- b. De onde veio a parte do host-id do endereço?
 
 
 
