@@ -148,14 +148,28 @@ A imagem 02 exibe as VLANs criadas e atribuídas às respectivas portas em cada 
 
 <a name="item03"><h4>3. Parte 3: Configurar e verificar um servidor DHCPv6 sem estado no R1</h4></a>[Back to summary](#item00)
 
-
+Na Parte 3, você configurará e verificará um servidor DHCP sem estado no R1. O objetivo é fornecer PC-A com informações de servidor DNS e domínio.
 
 <a name="item03.01"><h4>3.1 Etapa 1: Examine a configuração do PC-A com mais detalhes.</h4></a>[Back to summary](#item00)
 
-
+- a. Execute o comando ipconfig /all no PC-A e dê uma olhada na saída.
+  - `ipconfig /all`.
+- b. Observe que não há nenhum sufixo DNS primário. Observe também que os endereços de servidor DNS fornecidos são endereços de “local anycast”, e não endereços unicast, como seria esperado.
 
 <a name="item03.02"><h4>3.2 Etapa 2: Configure o R1 para fornecer DHCPv6 sem estado para PC-A.</h4></a>[Back to summary](#item00)
 
+- Crie um pool DHCP IPv6 no R1 chamado R1-STATESS. Como parte desse pool, atribua o endereço do servidor DNS como 2001:db8:acad: :1 e o nome de domínio como stateless.com. 
+  - `ipv6 dhcp pool R1-STATELESS` -> `dns-server 2001:db8:acad::254` -> `domain-name Stateless.com`.
+- b. Configure a interface G0/0/1 em R1 para fornecer o sinalizador de configuração OTHERE para a LAN R1 e especifique o pool DHCP que você acabou de criar como o recurso DHCP para esta interface.
+  - `interface g0/0/1` -> `ipv6 nd other-config-flag` -> `ipv6 dhcp servidor R1-STATELS`.
+- c. Salve a configuração atual no arquivo de configuração inicial. 
+  - `copy running-config startup-config`.
+- d. Reinicie o PC-A.
+  - `a`.
+- e. Examine a saída do ipconfig /all e observe as alterações.
+  - `ipconfig /all`.
+- f. Teste a conectividade fazendo ping no endereço IP da interface G0/0/1 do R2.
+  - `ping `.
 
 A imagem 03 evidencia as interfaces F0/1 e F0/5 do S1 e a interface F0/1 do S2 configuradas como trunk, com as respectivas VLANs permitidas e a VLAN nativa definida. A interface F0/5, entretanto, ainda não aparece como ativa, pois a interface correspondente no roteador está desativada.
 
@@ -165,6 +179,8 @@ A imagem 03 evidencia as interfaces F0/1 e F0/5 do S1 e a interface F0/1 do S2 c
 </figure></div><br>
 
 <a name="item04"><h4>4. Parte 4: Configurar e verificar um servidor DHCPv6 com estado no R1</h4></a>[Back to summary](#item00)
+
+Na Parte 4, você configurará o R1 para responder às solicitações DHCPv6 da LAN no R2.
 
 
 
