@@ -182,7 +182,10 @@ A imagem 03 evidencia as interfaces F0/1 e F0/5 do S1 e a interface F0/1 do S2 c
 
 Na Parte 4, você configurará o R1 para responder às solicitações DHCPv6 da LAN no R2.
 
-
+- a. Crie um pool DHCPv6 em R1 para a rede 2001:db8:acad:3:aaaa: :/80. Isso fornecerá endereços para a LAN conectada à interface G0/0/1 no R2. Como parte do pool, defina o servidor DNS para 2001:db8:acad: :254 e defina o nome de domínio como StateFul.com.
+  - `ipv6 dhcp pool R2-STATELY` -> `address prefix 2001:db8:acad:3:aaa::/80` -> `dns-server 2001:db8:acad::254` -> `domain-name StateFul.com`.
+- b. Atribua o pool DHCPv6 que você acabou de criar para interface g0/0/0 em R1.
+  - `interface g0/0/0` -> `ipv6 dhcp servidor R2-STATELY`.
 
 A imagem 04 exibe as subinterfaces configuradas no roteador, cada uma com seu respectivo endereço IP, permitindo o roteamento entre as diferentes VLANs. Além disso, a interface F0/5 do switch S1 passa a ser exibida como trunk, após a ativação da interface correspondente na outra extremidade do enlace, no roteador.
 
@@ -193,19 +196,28 @@ A imagem 04 exibe as subinterfaces configuradas no roteador, cada uma com seu re
 
 <a name="item05"><h4>5. Parte 5: Configurar e verificar um reencaminhamento DHCPv6 no R2</h4></a>[Back to summary](#item00)
 
+Na Parte 5, você configurará e verificará o reencaminhamento DHCPv6 no R2, permitindo que o PC-B receba um endereço IPv6.
+
 <a name="item05.01"><h4>5.1 Etapa 1: Ligue o PC-B e examine o endereço SLAAC que ele gera.</h4></a>[Back to summary](#item00)
 
-
+- a. Ligue o PC-B e examine o endereço SLAAC que ele gera.
+  - `ipconfig /all`.
+- a. Observe na saída que o prefixo usado é 2001:db8:acad:3::
 
 <a name="item05.02"><h4>5.2 Etapa 2: Configure o R2 como um agente de retransmissão DHCP para a LAN no G0/0/1.</h4></a>[Back to summary](#item00)
 
-
-
-
+- a. Configure o comando ipv6 dhcp relay na interface R2 G0/0/1, especificando o endereço de destino da interface G0/0/0 em R1. Configure também o comando managed-config-flag.
+  - `interface g0/0/1` -> `ipv6 nd managed-config-flag` -> `ipv6 dhcp relay destination 2001:db8:acad:2::1 g0/0/0`.
+- b. Salve sua configuração.
+  - `copy running-config startup-config`.
 
 <a name="item05.03"><h4>5.3 Etapa 3: Tente adquirir um endereço IPv6 do DHCPv6 no PC-B.</h4></a>[Back to summary](#item00)
 
-
+- a. Reinicie o PC-B. 
+- b. Abra um prompt de comando no PC-B e emita o comando ipconfig /all e examine a saída para ver os resultados da operação de retransmissão DHCPv6.
+  - `ipconfig /all`.
+- c. Teste a conectividade por ping do endereço IP da interface G0/0/1 do R1.
+  - `ping `.
 
 A imagem 05 comprova que todos os testes de conectividade foram realizados com sucesso, além de apresentar o caminho percorrido pelo PC-B até o PC-A, evidenciando cada salto realizado.
 
