@@ -68,14 +68,31 @@ A imagem 01 mostra a topologia inicial.
 
 <a name="item01.01"><h4>1.1 Etapa 1: Rastreie o caminho para o servidor Web do PC-A.</h4></a>[Back to summary](#item00)
 
+- a. Vá para a área de trabalho do PC-A e abra um prompt de comando. 
+- b. Rastreie o caminho de PC-A para o servidor Web executando o comando tracert 209.165.200.226.
+  - `tracert 209.165.200.226`.
+- b. Quais dispositivos estão no caminho do PC-A para o servidor Web? Use a tabela de endereçamento para determinar os nomes dos dispositivos.
+  - 
+
 
 <a name="item01.02"><h4>1.2 Etapa 2: Rastreie o caminho para o servidor Web do PC-B.</h4></a>[Back to summary](#item00)
 
+- a. Repita o processo na Etapa 1 do PC-B. 
+  - `tracert 209.165.200.226`.
+- a. Quais dispositivos estão no caminho do PC-B para o servidor Web?
 
 <a name="item01.03"><h4>1.3 Etapa 3: Observe o comportamento de rede quando R3 se torna indisponível.</h4></a>[Back to summary](#item00)
 
-
-
+- a. Selecione a ferramenta de exclusão na barra de ferramentas Rastreador de pacotes e exclua o link entre R3 e S3.
+- b. Abra um prompt de comando no PC-B. Execute o comando tracert com o servidor Web como destino. 
+  - `tracert 209.165.200.226`.
+- c. Compare a saída atual com a saída do comando da Etapa 2.
+- c. Quais são os resultados?
+  - 
+- d. Clique no ícone Conexões no canto inferior esquerdo da janela do Packet Tracer. Localize e selecione o ícone Copper Straight-Through no palete de tipos de conexão.
+- e. Clique no S3 e selecione a porta GigBitetherNet0/2. Clique em R3 e selecione a porta GigabitetherNet0/0.
+- f. Depois que as luzes de link na conexão estiverem verdes, teste a conexão fazendo ping no servidor Web. O ping deve obter êxito.
+  - `ping`.
 
 A imagem 02 exibe os dois laptops conectados à rede wireless HQ-INT, utilizando suas respectivas credenciais, previamente cadastradas no servidor RADIUS, responsável pela autenticação dos dispositivos para acesso à rede.
 
