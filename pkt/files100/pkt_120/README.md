@@ -105,15 +105,46 @@ A imagem 02 exibe os dois laptops conectados à rede wireless HQ-INT, utilizando
 
 <a name="item02.01"><h4>2.1 Etapa 1: Configure o HSRP em R1.</h4></a>[Back to summary](#item00)
 
-
+- a. Configure o HSRP na interface LAN G0/1 do R1.
+  - `interface g0/1`.
+- b. Especifique o número da versão do protocolo HSRP. A versão mais recente é a versão 2. Observação: Standby versão 1 suporta apenas endereçamento IPv4.
+  - `standby version 2`.
+- c. Configure o endereço IP do gateway padrão virtual. Esse endereço deve ser configurado em qualquer host que exija os serviços do gateway padrão. Ele substitui o endereço da interface física do roteador que foi configurado anteriormente nos hosts.
+- c. Várias instâncias de HSRP podem ser configuradas em um roteador. Você deve especificar o número do grupo HSRP para identificar a interface virtual entre roteadores em um grupo HSRP. Esse número deve ser consistente entre os roteadores no grupo. O número do grupo para esta configuração é 1.
+  - `standby 1 ip 192.168.1.254`.
+- d. Designe o roteador ativo para o grupo HSRP. É o roteador que será usado como dispositivo gateway, a menos que ele falhe ou o caminho para ele se torne inativo ou inutilizável. Especifique a prioridade da interface do roteador. O valor padrão é 100. Um valor maior determinará qual roteador é o roteador ativo. Se as prioridades dos roteadores no grupo HSRP forem as mesmas, o roteador com o endereço IP configurado mais alto se tornará o roteador ativo.
+  - `standby 1 priority 150`.
+- d. O R1 funcionará como o roteador ativo e o tráfego das duas LANs o usará como gateway padrão.
+- e. Se for desejável que o roteador ativo retome essa função quando ficar disponível novamente, configure-a para antecipar o serviço do roteador em espera. O roteador ativo assumirá a função de gateway quando ele se tornar operacional novamente.
+  - `standby 1 preempt`.
+- e. Qual será a prioridade de HSRP do R3 quando ele for adicionado ao grupo HSRP 1?
+  - 
 
 <a name="item02.02"><h4>2.2 Etapa 2: Configure o HSRP em R3.</h4></a>[Back to summary](#item00)
 
+Configure o R3 como o roteador em espera. 
+
+- a. Configure a interface R3 conectada à LAN 2.
+  - 
+- b. Repita apenas as etapas 1b e 1c acima.
+  - 
 
 <a name="item02.03"><h4>2.3 Etapa 3: Verifique a configuração HSRP</h4></a>[Back to summary](#item00)
 
-
-
+- a. Verifique o HSRP, emitindo o comando show standby em R1 e R3. Verifique os valores da função HSRP, grupo, endereço IP virtual do gateway, preempção e prioridade. Observe que o HSRP também identifica os endereços IP do roteador ativo e em espera para o grupo.
+  - `show standby`.
+- a. Usando a saída mostrada acima, responda as seguintes perguntas: Qual é o roteador ativo?
+  - 
+- a. Qual é o endereço MAC do endereço IP virtual?
+  - 
+- a. Qual é o endereço IP e a prioridade do roteador em standby?
+  - 
+- b. Use o comando show standby brief em R1 e R3 para exibir um resumo do status do HSRP. A saída de exemplo é exibida abaixo.
+  - `show standby brief`.
+- c. Altere o endereço do gateway padrão para PC-A, PC-C, S1 e S3. Qual endereço você deve usar?
+  - 
+- c.Verifique as novas configurações. Emita um ping de PC-A e PC-C para o servidor Web. Os pings foram bem-sucedidos?
+  - 
 
 
 A imagem 03 demonstra o envio bem-sucedido de um e-mail do PC 1-1 para o PC 2-3, após a configuração de suas respectivas contas de e-mail nos dispositivos e o cadastramento dos mesmos usuários no servidor de e-mail.
