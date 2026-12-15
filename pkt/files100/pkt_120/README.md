@@ -158,19 +158,29 @@ A imagem 03 demonstra o envio bem-sucedido de um e-mail do PC 1-1 para o PC 2-3,
 
 <a name="item03.01"><h4>3.1 Etapa 1: Tornar o roteador ativo indisponível.</h4></a>[Back to summary](#item00)
 
-
+- a. Abra um prompt de comando no PC-B e digite o comando tracert 209.165.200.226. 
+  - `tracert 209.165.200.226`.
+- a. O caminho é diferente do caminho usado antes da configuração do HSRP?
+  - 
 
 <a name="item03.02"><h4>3.2 Etapa 2: Quebre o link para R1.</h4></a>[Back to summary](#item00)
 
-
-
-
+- a. Selecione a ferramenta de exclusão na barra de ferramentas Rastreador de Pacotes e exclua o cabo que conecta R1 a S1.
+- b. Retorne imediatamente ao PC-B e execute o comando tracert 209.165.200.226 novamente. Observe a saída do comando até que o comando conclua a execução. Talvez seja necessário repetir o rastreamento para ver o caminho completo. 
+  - `tracert 209.165.200.226`.
+- b. Qual é a diferença entre os vestígios anteriores?
+  - 
+- b. O HSRP passa por um processo para determinar qual roteador deve assumir quando o roteador ativo se torna indisponível. Esse processo leva tempo. Quando o processo estiver concluído, o roteador de espera R3 fica ativo e é usado como gateway padrão para hosts na LAN 1 e LAN 2.
 
 <a name="item03.03"><h4>3.3 Etapa 3: Restaure o link para R1.</h4></a>[Back to summary](#item00)
 
-
-
-
+- a. Reconecte R1 a S1 com um cabo direto de cobre.
+- b. Execute a trace from PC-B to the Web Server. Talvez seja necessário repetir o rastreamento para ver o caminho completo. 
+  - `tracert 209.165.200.226`.
+- b. Qual caminho é usado para alcançar o Servidor Web?
+  - 
+- b. Se o comando preempt não foi configurado para o grupo HSRP em R1, os resultados teriam sido os mesmos?
+  - 
 
 
 A imagem 04 apresenta os quatro usuários cadastrados no servidor FTP, juntamente com suas respectivas permissões de acesso, além da relação de arquivos armazenados no servidor. Ao lado, são exibidas duas conexões remotas realizadas por usuários distintos: o usuário sukyi, acessando por meio do Net-Admin, com permissões completas, realizou o envio de um novo arquivo ao servidor; já o usuário malia, acessando pelo HQ-Laptop-1, não possuía permissão de exclusão, motivo pelo qual não conseguiu remover o arquivo, sendo capaz apenas de renomeá-lo.
