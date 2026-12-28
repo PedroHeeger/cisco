@@ -43,8 +43,10 @@ A seguir, são listados os cursos Instructor-Led organizados por assunto:
 </details>
 <details><summary>Network</summary>
     <ul>
-        <li>ild_001: <a href="./ild_001/">CCNA: Introduction to Networks   <img src="./ild_001/0-aux/logo_course.png" alt="ild_001" width="auto" height="25"></a></li>
+        <li>ild_001: <a href="./ild_001/">CCNA: Introduction to Networks (CCNA-ITN)   <img src="./ild_001/0-aux/logo_course.png" alt="ild_001" width="auto" height="25"></a></li>
         <li>ild_003: <a href="./ild_003/">Networking Essentials   <img src="./ild_003/0-aux/logo_course.png" alt="ild_003" width="auto" height="25"></a></li>
+        <li>ild_005: <a href="./ild_005/">CCNA: Switching, Routing, and Wireless Essentials (CCNA-SRWE)   <img src="./ild_005/0-aux/logo_course.png" alt="ild_005" width="auto" height="25"></a></li>
+        <li>ild_006: <a href="./ild_006/">CCNA: Enterprise Networking, Security, and Automation (CCNA: ENSA)   <img src="./ild_006/0-aux/logo_course.png" alt="ild_006" width="auto" height="25"></a></li>
     </ul>
 </details>
 <details><summary>Professional Skills</summary>
