@@ -49,7 +49,7 @@
 ---
 
 ### Objective:
-O objetivo desta atividade foi ...
+Esta atividade teve como objetivo configurar um grupo HSRP entre dois roteadores, definir o endereço IP virtual como gateway padrão dos dispositivos finais e verificar o funcionamento da redundância diante da falha e do restabelecimento de um dos enlaces.
 
 ### Folder Structure:
 - [README.md](./README.md): Este documento de README, escrito em **Markdown**, com o conteúdo do laboratório.
@@ -72,14 +72,14 @@ A imagem 01 mostra a topologia inicial.
 - b. Rastreie o caminho de PC-A para o servidor Web executando o comando tracert 209.165.200.226.
   - `tracert 209.165.200.226`.
 - b. Quais dispositivos estão no caminho do PC-A para o servidor Web? Use a tabela de endereçamento para determinar os nomes dos dispositivos.
-  - 
-
+  - Roteador R1 (G0/1), Roteador R2 (G0/0), I-Net (G0/1) e Servidor Web.
 
 <a name="item01.02"><h4>1.2 Etapa 2: Rastreie o caminho para o servidor Web do PC-B.</h4></a>[Back to summary](#item00)
 
 - a. Repita o processo na Etapa 1 do PC-B. 
   - `tracert 209.165.200.226`.
 - a. Quais dispositivos estão no caminho do PC-B para o servidor Web?
+  - Roteador R3 (G0/0), Roteador R2 (G0/0), I-Net (G0/1) e Servidor Web.
 
 <a name="item01.03"><h4>1.3 Etapa 3: Observe o comportamento de rede quando R3 se torna indisponível.</h4></a>[Back to summary](#item00)
 
@@ -88,13 +88,13 @@ A imagem 01 mostra a topologia inicial.
   - `tracert 209.165.200.226`.
 - c. Compare a saída atual com a saída do comando da Etapa 2.
 - c. Quais são os resultados?
-  - 
+  - Diferente da Etapa 2 — em que os saltos até o Servidor Web eram exibidos normalmente —, agora não há resposta ICMP e o tracert geralmente exibe Request timed out. a partir do primeiro salto. Isso acontece porque a remoção do enlace entre R3 e S3 isola o PC-B de seu gateway padrão (R3), impedindo o tráfego de chegar aos demais roteadores.
 - d. Clique no ícone Conexões no canto inferior esquerdo da janela do Packet Tracer. Localize e selecione o ícone Copper Straight-Through no palete de tipos de conexão.
 - e. Clique no S3 e selecione a porta GigBitetherNet0/2. Clique em R3 e selecione a porta GigabitetherNet0/0.
 - f. Depois que as luzes de link na conexão estiverem verdes, teste a conexão fazendo ping no servidor Web. O ping deve obter êxito.
-  - `ping`.
+  - `ping 209.165.200.226`.
 
-A imagem 02 exibe os dois laptops conectados à rede wireless HQ-INT, utilizando suas respectivas credenciais, previamente cadastradas no servidor RADIUS, responsável pela autenticação dos dispositivos para acesso à rede.
+A imagem 02 apresenta as saídas do tracert nos dois dispositivos, evidenciando que a remoção do enlace entre S3 e R3 impede o PC-B de alcançar seu gateway padrão (R3) e as demais redes. Um ponto de atenção no rastreamento do PC-B é que o segundo salto exibiu o IP 10.1.1.2, referente à interface G0/0 de R2 — conectada fisicamente a R1, e não a R3. Esse comportamento sugere um possível roteamento assimétrico: embora o pacote de ida entre em R2 pelo enlace de R3, a resposta ICMP Time Exceeded sai provavelmente por G0/0 (via R1) em função de uma rota na tabela de roteamento de R2.
 
 <div align="center"><figure>
     <img src="./0-aux/img02.png" alt="img02"><br>
@@ -106,7 +106,7 @@ A imagem 02 exibe os dois laptops conectados à rede wireless HQ-INT, utilizando
 <a name="item02.01"><h4>2.1 Etapa 1: Configure o HSRP em R1.</h4></a>[Back to summary](#item00)
 
 - a. Configure o HSRP na interface LAN G0/1 do R1.
-  - `interface g0/1`.
+  - `enable` -> `configure terminal` -> `interface g0/1`.
 - b. Especifique o número da versão do protocolo HSRP. A versão mais recente é a versão 2. Observação: Standby versão 1 suporta apenas endereçamento IPv4.
   - `standby version 2`.
 - c. Configure o endereço IP do gateway padrão virtual. Esse endereço deve ser configurado em qualquer host que exija os serviços do gateway padrão. Ele substitui o endereço da interface física do roteador que foi configurado anteriormente nos hosts.
@@ -116,38 +116,42 @@ A imagem 02 exibe os dois laptops conectados à rede wireless HQ-INT, utilizando
   - `standby 1 priority 150`.
 - d. O R1 funcionará como o roteador ativo e o tráfego das duas LANs o usará como gateway padrão.
 - e. Se for desejável que o roteador ativo retome essa função quando ficar disponível novamente, configure-a para antecipar o serviço do roteador em espera. O roteador ativo assumirá a função de gateway quando ele se tornar operacional novamente.
-  - `standby 1 preempt`.
+  - `standby 1 preempt` -> `end`.
 - e. Qual será a prioridade de HSRP do R3 quando ele for adicionado ao grupo HSRP 1?
-  - 
+  - Será 100, que é o valor padrão do HSRP quando nenhuma prioridade é configurada manualmente.
 
 <a name="item02.02"><h4>2.2 Etapa 2: Configure o HSRP em R3.</h4></a>[Back to summary](#item00)
 
 Configure o R3 como o roteador em espera. 
 
 - a. Configure a interface R3 conectada à LAN 2.
-  - 
+  - `enable` -> `configure terminal` -> `interface g0/0`.
 - b. Repita apenas as etapas 1b e 1c acima.
-  - 
+  - `standby version 2` -> `standby 1 ip 192.168.1.254` -> `end`.
 
 <a name="item02.03"><h4>2.3 Etapa 3: Verifique a configuração HSRP</h4></a>[Back to summary](#item00)
 
 - a. Verifique o HSRP, emitindo o comando show standby em R1 e R3. Verifique os valores da função HSRP, grupo, endereço IP virtual do gateway, preempção e prioridade. Observe que o HSRP também identifica os endereços IP do roteador ativo e em espera para o grupo.
   - `show standby`.
 - a. Usando a saída mostrada acima, responda as seguintes perguntas: Qual é o roteador ativo?
-  - 
+  - Roteador R1.
 - a. Qual é o endereço MAC do endereço IP virtual?
-  - 
+  - O endereço MAC virtual é o 0000.0C9F.F001.
 - a. Qual é o endereço IP e a prioridade do roteador em standby?
-  - 
+  - O endereço IP do roteador em standby é 192.168.1.3, com prioridade 100. Já 192.168.1.254 é o endereço IP virtual do grupo HSRP 1.
 - b. Use o comando show standby brief em R1 e R3 para exibir um resumo do status do HSRP. A saída de exemplo é exibida abaixo.
   - `show standby brief`.
-- c. Altere o endereço do gateway padrão para PC-A, PC-C, S1 e S3. Qual endereço você deve usar?
-  - 
-- c.Verifique as novas configurações. Emita um ping de PC-A e PC-C para o servidor Web. Os pings foram bem-sucedidos?
-  - 
+- c. Altere o endereço do gateway padrão para PC-A, PC-C, S1 e S3.
+  - PC-A e PC-C: `192.168.1.254`.
+  - S1 e S3: `enable` -> `configure terminal` -> `ip default-gateway 192.168.1.254`.
+- c. Qual endereço você deve usar?
+  - Os dispositivos devem usar como gateway padrão o endereço IP virtual do grupo HSRP 1 (192.168.1.254).
+- c.Verifique as novas configurações. Emita um ping de PC-A e PC-C para o servidor Web.
+  - `ping 209.165.200.226`.
+- c. Os pings foram bem-sucedidos?
+  - Sim. Ambos os pings foram bem-sucedidos.
 
-
-A imagem 03 demonstra o envio bem-sucedido de um e-mail do PC 1-1 para o PC 2-3, após a configuração de suas respectivas contas de e-mail nos dispositivos e o cadastramento dos mesmos usuários no servidor de e-mail.
+A imagem 03 evidencia a configuração correta do grupo HSRP 1 nas interfaces LAN de R1 e R3 e confirma que os dispositivos finais alcançaram o Servidor Web com sucesso.
 
 <div align="center"><figure>
     <img src="./0-aux/img03.png" alt="img03"><br>
@@ -161,7 +165,7 @@ A imagem 03 demonstra o envio bem-sucedido de um e-mail do PC 1-1 para o PC 2-3,
 - a. Abra um prompt de comando no PC-B e digite o comando tracert 209.165.200.226. 
   - `tracert 209.165.200.226`.
 - a. O caminho é diferente do caminho usado antes da configuração do HSRP?
-  - 
+  - Sim. Agora o primeiro salto é R1 (G0/1), pois ele foi definido como roteador ativo do grupo HSRP 1.
 
 <a name="item03.02"><h4>3.2 Etapa 2: Quebre o link para R1.</h4></a>[Back to summary](#item00)
 
@@ -169,7 +173,7 @@ A imagem 03 demonstra o envio bem-sucedido de um e-mail do PC 1-1 para o PC 2-3,
 - b. Retorne imediatamente ao PC-B e execute o comando tracert 209.165.200.226 novamente. Observe a saída do comando até que o comando conclua a execução. Talvez seja necessário repetir o rastreamento para ver o caminho completo. 
   - `tracert 209.165.200.226`.
 - b. Qual é a diferença entre os vestígios anteriores?
-  - 
+  - O primeiro salto voltou a ser R3 (G0/0), pois, após a remoção do enlace entre R1 e S1, R3 deixou o estado de standby e assumiu como roteador ativo do grupo HSRP 1.
 - b. O HSRP passa por um processo para determinar qual roteador deve assumir quando o roteador ativo se torna indisponível. Esse processo leva tempo. Quando o processo estiver concluído, o roteador de espera R3 fica ativo e é usado como gateway padrão para hosts na LAN 1 e LAN 2.
 
 <a name="item03.03"><h4>3.3 Etapa 3: Restaure o link para R1.</h4></a>[Back to summary](#item00)
@@ -178,12 +182,11 @@ A imagem 03 demonstra o envio bem-sucedido de um e-mail do PC 1-1 para o PC 2-3,
 - b. Execute a trace from PC-B to the Web Server. Talvez seja necessário repetir o rastreamento para ver o caminho completo. 
   - `tracert 209.165.200.226`.
 - b. Qual caminho é usado para alcançar o Servidor Web?
-  - 
+  - O caminho voltou a passar por R1 (G0/1), pois ele tem prioridade maior que R3 (150 contra 100) e possui preempt configurado, reassumindo como ativo do grupo HSRP 1.
 - b. Se o comando preempt não foi configurado para o grupo HSRP em R1, os resultados teriam sido os mesmos?
-  - 
+  - Não. Sem o comando preempt em R1, ele retornaria em estado de standby, mesmo com prioridade maior (150 contra 100), e o tráfego continuaria passando por R3 (G0/0) até que R3 falhasse.
 
-
-A imagem 04 apresenta os quatro usuários cadastrados no servidor FTP, juntamente com suas respectivas permissões de acesso, além da relação de arquivos armazenados no servidor. Ao lado, são exibidas duas conexões remotas realizadas por usuários distintos: o usuário sukyi, acessando por meio do Net-Admin, com permissões completas, realizou o envio de um novo arquivo ao servidor; já o usuário malia, acessando pelo HQ-Laptop-1, não possuía permissão de exclusão, motivo pelo qual não conseguiu remover o arquivo, sendo capaz apenas de renomeá-lo.
+A imagem 04 mostra o rastreamento de rota do PC-B até o Servidor Web nesses três momentos, evidenciando a troca automática do roteador de primeiro salto.
 
 <div align="center"><figure>
     <img src="./0-aux/img04.png" alt="img04"><br>
